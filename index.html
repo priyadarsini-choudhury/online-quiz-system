@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevQuiz - Interactive Web Dev Quiz</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <main class="quiz-app-container">
+
+    <!--SCREEN 1: WELCOME / START  -->
+    <section id="start-screen" class="screen active">
+
+      <h1 class="main-title">Online Quiz Challenge...</h1>
+      <p class="subtitle">Test your knowledge across HTML, CSS, and modern JavaScript in this quick interactive test.
+      </p>
+
+      <div class="rules-card">
+        <h3>Quiz Instructions & Rules:</h3>
+        <ul class="rules-list">
+          <li><strong>Questions:</strong> 6 multiple-choice questions (4 options each).</li>
+          <li><strong>Time Limit:</strong> 15 seconds per question.</li>
+          <li><strong>Instant Feedback:</strong> Shows whether your selection is correct or incorrect immediately.</li>
+          <li><strong>Scoring:</strong> 1 point per correct answer. No negative marking.</li>
+        </ul>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary btn-block">Start Quiz Now &rarr;</button>
+    </section>
+
+    <!--SCREEN 2: ACTIVE QUIZ -->
+    <section id="quiz-screen" class="screen">
+      <!-- Top Meta Bar -->
+      <div class="quiz-header">
+        <div class="question-tracker">
+          Question <span id="current-q-num">1</span> of <span id="total-q-num">6</span>
+        </div>
+        <div class="timer-badge" id="timer-badge">
+          <svg class="timer-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <circle cx="12" cy="12" r="10">
+            </circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="time-left">15</span>sec
+        </div>
+      </div>
+
+      <!-- Linear Progress Bar -->
+      <div class="progress-bar-track">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card">
+        <span class="category-tag" id="question-category">HTML</span>
+        <h2 class="question-text" id="question-text">Loading question...</h2>
+      </div>
+
+      <!-- 4 MCQ Options Container -->
+      <div class="options-grid" id="options-container">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+
+      <!-- Explanation -->
+      <div id="explanation-box" class="explanation-box hidden">
+        <div class="explanation-title" id="explanation-title">Explanation</div>
+        <p class="explanation-text" id="explanation-text"></p>
+      </div>
+
+      <!-- Bottom Controls -->
+      <div class="quiz-footer">
+        <div class="score-indicator">
+          Current Score: <span id="live-score">0</span>
+        </div>
+        <button id="next-btn" class="btn btn-primary" disabled>Next Question &rarr;</button>
+      </div>
+    </section>
+
+    <!--3: RESULTS & REVIEW -->
+    <section id="result-screen" class="screen">
+      <div class="result-badge-icon" id="result-badge-icon">&#127881;</div>
+      <h1 class="main-title" id="result-title">Quiz Completed!</h1>
+      <p class="subtitle" id="result-message">Great effort! Here is how you performed.</p>
+
+      <!-- Score Card -->
+      <div class="score-summary-card">
+        <div class="score-circle">
+          <span id="final-percentage">0%</span>
+          <span class="score-label">Accuracy</span>
+        </div>
+        <">Total Questions :</span>
+          <span cdiv class="score-details">
+            <div class="stat-item">
+              <span class="stat-labellass=" stat-value" id="summary-total">6</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Correct Answers :</span>
+              <span class="stat-value correct-stat" id="summary-correct">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Wrong/Skipped :</span>
+              <span class="stat-value wrong-stat" id="summary-wrong">0</span>
+            </div>
+      </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="result-actions">
+        <button id="restart-btn" class="btn btn-primary btn-block">&#x21bb; Retake Quiz</button>
+        <button id="toggle-review-btn" class="btn btn-secondary btn-block"></button>
+      </div>
+
+      <!-- Review Section -->
+      <div id="review-container" class="review-container hidden">
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
